@@ -1,0 +1,37 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Create missing GitHub releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          for tag in $(git tag -l 'v*' --sort=v:refname); do
+            notes=".github/release-notes/${tag}.md"
+            if [ ! -f "$notes" ]; then
+              echo "skip $tag: no notes file"
+              continue
+            fi
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "release $tag already exists"
+              continue
+            fi
+            echo "creating release $tag"
+            gh release create "$tag" --title "$tag" --notes-file "$notes"
+          done

@@ -1,0 +1,9 @@
+# Bundle patch for dsh-session-manager.
+#
+# This row is inserted into the profile automatically when the package is listed
+# in `dsh.profile.bundles`; override values from the profile's own
+# cordis.patch.yml instead of editing this file.
+- insert:
+    - id: session-manager
+      name: 'dsh-session-manager'
+      config: {}

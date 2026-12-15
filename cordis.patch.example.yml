@@ -1,0 +1,9 @@
+# Example: mounting dsh-session-manager from a DSH profile's cordis.patch.yml.
+#
+# The bundle already inserts the `session-manager` row when you list
+# `dsh-session-manager` in `dsh.profile.bundles` and its dependency in the
+# profile package.json. Use this file only when you prefer a manual patch entry.
+- insert:
+    - id: session-manager
+      name: 'dsh-session-manager'
+      config: {}

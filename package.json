@@ -1,0 +1,57 @@
+{
+  "name": "dsh-session-manager",
+  "version": "1.0.0",
+  "description": "Unofficial DeepSeek Harness (DSH) plugin: a read-only live Session dashboard showing open Sessions, Agent presets, effective permissions, model routes, reasoning chains and recent actions",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "cordis.patch.example.yml",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "screenshot.png",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test-host.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "session",
+    "dashboard",
+    "monitor",
+    "reasoning"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SDCS-Zyx/dsh-session-manager.git"
+  },
+  "homepage": "https://github.com/SDCS-Zyx/dsh-session-manager#readme",
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
